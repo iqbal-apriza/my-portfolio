@@ -4,6 +4,11 @@
     --text-highlight: #ffbd59;
 }
 
+
+/* ============================== *
+ *             GLOBAL             *
+ * ============================== */
+
 * {
     padding: 0;
     margin: 0;
@@ -13,10 +18,6 @@
 body {
     background-color: var(--background);
     font-family: 'Plus Jakarta Sans', sans-serif;;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    color: var(--text-highlight);
 }
 
 .top-spacing {
@@ -111,41 +112,8 @@ h1, h2, h3, h4, h5, h6 {
     background-color: rgba(130, 130, 130, 0.8);
 }
 
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 20px;
-    z-index: 1000;
-    background-color: var(--background);
-}
-
-.brand {
+h1, h2, h3, h4, h5, h6 {
     color: var(--text-highlight);
-    font-weight: bold;
-    font-size: 1.5rem;
-}
-
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 0.5rem;
-    column-gap: 1rem;
-}
-
-.nav-link.nav-active, .nav-link.nav-active:visited {
-    color: var(--text-highlight);
-}
-
-.nav-link, .nav-link:visited {
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: color 0.2s ease;
 }
 
 .text-primary {
@@ -157,8 +125,13 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
 }
 
+.text-container {
+    text-decoration: none;
+}
+
 .text-container p {
     margin-top: 1rem;
+    text-decoration: none;
 }
 
 .description {
@@ -166,6 +139,11 @@ h1, h2, h3, h4, h5, h6 {
     font-size: small;
     line-height: 1.5;
     text-align: justify;
+    text-decoration: none;
+}
+
+.description > * {
+    text-decoration: none;
 }
 
 .heading {
@@ -218,7 +196,7 @@ h1, h2, h3, h4, h5, h6 {
 .section-title::before {
     content: "";
     position: absolute;
-    width: 30vw;
+    width: 20vw;
     height: 1px;
     background-color: #cacaca;
 }
@@ -230,6 +208,78 @@ h1, h2, h3, h4, h5, h6 {
 .section-title.t-r::before {
     left: 50px;
 }
+
+
+/* ============================== *
+ *             NAVBAR             *
+ * ============================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    z-index: 1000;
+    background-color: var(--background);
+}
+
+.brand {
+    color: var(--text-highlight);
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.5rem;
+    column-gap: 1rem;
+}
+
+.nav-link.nav-active, .nav-link.nav-active:visited {
+    color: var(--text-highlight);
+}
+
+.nav-link, .nav-link:visited {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+
+/* ============================== *
+ *          SOCIAL LINKS          *
+ * ============================== */
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.social-icon img {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.social-icon .description {
+    margin: 0;
+    text-decoration: none;
+}
+
+
+/* ============================== *
+ *        ABOUT ME SECTION        *
+ * ============================== */
 
 .text-image {
     display: flex;
@@ -252,25 +302,10 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 10px;
 }
 
-.social-icon {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-    text-decoration: none;
-}
 
-.social-icon img {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-.social-icon .description {
-    margin: 0;
-    text-decoration: none;
-}
+/* ============================== *
+ *     WHERE IT BEGAN SECTION     *
+ * ============================== */
 
 .video-gallery {
     display: flex;
@@ -300,6 +335,137 @@ h1, h2, h3, h4, h5, h6 {
 
 .video-item:hover img {
     transform: scale(1.05);
+}
+
+
+/* ============================== *
+ *    ACADEMIC JOURNEY SECTION    *
+ * ============================== */
+
+.academic-tabs {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 50px;
+    margin-top: 3rem;
+    position: relative;
+}
+
+.academic-tabs input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.academic-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2rem;
+    padding-right: 20px;
+    border-right: 20px;
+    border-right: 1px solid #aab8c8;
+}
+
+.academic-nav label {
+    display: inline-block;
+    color: var(--text-highlight);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    transform: scale(1);
+    transform-origin: right center;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.academic-panel {
+    grid-area: 1 / 1;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    position: relative;
+    height: 80%;
+
+    align-self: center;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+}
+
+.academic-panel > .text-section {
+    position: absolute;
+    bottom: 0;
+    width: 300px;
+}
+
+.academic-panel > .image-section {
+    position: absolute;
+    width: 400px;
+    right: 0;
+}
+
+.academic-panel > .image-section img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.academic-content {
+    display: grid;
+    position: relative;
+    min-width: 0;
+}
+
+#tab-university:checked ~ .academic-nav
+label[for="tab-university"],
+
+#tab-major:checked ~ .academic-nav
+label[for="tab-major"],
+
+#tab-fundamentals:checked ~ .academic-nav
+label[for="tab-fundamentals"],
+
+#tab-specialization:checked ~ .academic-nav
+label[for="tab-specialization"],
+
+#tab-thesis:checked ~ .academic-nav
+label[for="tab-thesis"],
+
+#tab-graduation:checked ~ .academic-nav
+label[for="tab-graduation"] {
+    transform: scale(1.5);
+    color: #FFFFFF;
+}
+
+#tab-university:checked ~ .academic-content
+.panel-university,
+
+#tab-major:checked ~ .academic-content
+.panel-major,
+
+#tab-fundamentals:checked ~ .academic-content
+.panel-fundamentals,
+
+#tab-specialization:checked ~ .academic-content
+.panel-specialization,
+
+#tab-thesis:checked ~ .academic-content
+.panel-thesis,
+
+#tab-graduation:checked ~ .academic-content
+.panel-graduation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0s linear;
 }
 
 /* ============================== *
